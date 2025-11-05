@@ -1,5 +1,3 @@
-# Makefile for simple shell project
-
 CC = gcc
 CFLAGS = -Wall -Iinclude
 SRC = src/main.c src/shell.c src/execute.c

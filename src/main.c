@@ -5,15 +5,31 @@ int main() {
     char** arglist;
 
     while ((cmdline = read_cmd(PROMPT, stdin)) != NULL) {
-        if ((arglist = tokenize(cmdline)) != NULL) {
 
-            // 🔹 First, check if the command is a built-in
+        // 🔹 Handle "!n" re-execution before adding to history
+        if (cmdline[0] == '!' && strlen(cmdline) > 1) {
+            int n = atoi(cmdline + 1);
+            char* history_cmd = get_history_command(n);
+            if (history_cmd != NULL) {
+                printf("Re-executing: %s\n", history_cmd);
+                free(cmdline);
+                cmdline = history_cmd;
+            } else {
+                free(cmdline);
+                continue;
+            }
+        }
+
+        // 🔹 Add the command to history
+        add_to_history(cmdline);
+
+        // 🔹 Tokenize and execute
+        if ((arglist = tokenize(cmdline)) != NULL) {
             if (!handle_builtin(arglist)) {
-                // 🔹 If not built-in, execute as external command
                 execute(arglist);
             }
 
-            // 🔹 Free memory allocated by tokenize()
+            // 🔹 Free tokenized memory
             for (int i = 0; arglist[i] != NULL; i++) {
                 free(arglist[i]);
             }
