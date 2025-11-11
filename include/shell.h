@@ -2,8 +2,8 @@
 #define SHELL_H
 
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/wait.h>
@@ -11,14 +11,11 @@
 #include <readline/readline.h>
 #include <readline/history.h>
 
-#define MAXARGS 10
-#define ARGLEN 30
-#define PROMPT "FCIT> "
-#define HISTORY_SIZE 20   // For legacy purposes (optional, Readline handles its own history)
+#define MAX_LEN 512
+#define PROMPT "myshell> "
 
-// Function prototypes
-char** tokenize(char* cmdline);
-int execute(char** arglist);
-int handle_builtin(char** arglist);
+void start_shell();
+int handle_builtin(char **args);
+void print_help();
 
-#endif // SHELL_H
+#endif

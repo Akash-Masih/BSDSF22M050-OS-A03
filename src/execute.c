@@ -1,19 +1,19 @@
-#include "shell.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+#include "execute.h"
 
-int execute(char* arglist[]) {
-    int status;
-    int cpid = fork();
-
-    switch (cpid) {
-        case -1:
-            perror("fork failed");
-            exit(1);
-        case 0: // Child process
-            execvp(arglist[0], arglist);
-            perror("Command not found");
-            exit(1);
-        default: // Parent process
-            waitpid(cpid, &status, 0);
-            return 0;
+void execute(char **args) {
+    pid_t pid = fork();
+    if (pid < 0) {
+        perror("fork failed");
+    } else if (pid == 0) {
+        execvp(args[0], args);
+        perror("exec failed");
+        exit(EXIT_FAILURE);
+    } else {
+        int status;
+        waitpid(pid, &status, 0);
     }
 }
