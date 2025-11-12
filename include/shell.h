@@ -11,11 +11,25 @@
 #include <readline/readline.h>
 #include <readline/history.h>
 
-#define MAX_LEN 512
 #define PROMPT "myshell> "
 
+
+typedef struct {
+    char **args;      
+    char *infile;     
+    char *outfile;    
+    int append;       
+} command_t;
+
+
+
 void start_shell();
+
+
 int handle_builtin(char **args);
 void print_help();
 
-#endif
+command_t *parse_pipeline(const char *line, int *num_cmds);
+void free_commands(command_t *cmds, int n);
+
+#endif 

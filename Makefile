@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Iinclude
+CFLAGS = -Wall -Iinclude -g
 LDFLAGS = -lreadline
 SRC = src/main.c src/shell.c src/execute.c src/tokenize.c
 OBJ = $(SRC:.c=.o)

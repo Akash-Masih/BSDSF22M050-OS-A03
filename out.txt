@@ -1,0 +1,8 @@
+total 4
+-rwxrwxrwx 1 akashraja akashraja 1068 Nov  5 18:41 LICENSE
+-rwxrwxrwx 1 akashraja akashraja  291 Nov 11  2025 Makefile
+-rwxrwxrwx 1 akashraja akashraja   20 Nov  5 18:41 README.md
+drwxrwxrwx 1 akashraja akashraja  512 Nov 11  2025 bin
+drwxrwxrwx 1 akashraja akashraja  512 Nov 11  2025 include
+-rwxrwxrwx 1 akashraja akashraja    0 Nov 11  2025 out.txt
+drwxrwxrwx 1 akashraja akashraja  512 Nov 11  2025 src
