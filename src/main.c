@@ -4,37 +4,49 @@ int main() {
     char* cmdline;
     char** arglist;
 
-    while ((cmdline = read_cmd(PROMPT, stdin)) != NULL) {
+    // Enable Readline completion (default)
+    rl_bind_key('\t', rl_complete);
 
-        // 🔹 Handle "!n" re-execution before adding to history
+    while ((cmdline = readline(PROMPT)) != NULL) {
+
+        // Skip empty commands
+        if (cmdline[0] == '\0') {
+            free(cmdline);
+            continue;
+        }
+
+        // Add to Readline history
+        add_history(cmdline);
+
+        // Handle "!n" re-execution
         if (cmdline[0] == '!' && strlen(cmdline) > 1) {
             int n = atoi(cmdline + 1);
-            char* history_cmd = get_history_command(n);
-            if (history_cmd != NULL) {
-                printf("Re-executing: %s\n", history_cmd);
+            HIST_ENTRY **hist_list = history_list();
+            if (hist_list && n >= 1 && n <= history_length) {
                 free(cmdline);
-                cmdline = history_cmd;
+                cmdline = strdup(hist_list[n - 1]->line);
+                printf("Re-executing: %s\n", cmdline);
             } else {
+                printf("No such command in history.\n");
                 free(cmdline);
                 continue;
             }
         }
 
-        // 🔹 Add the command to history
-        add_to_history(cmdline);
-
-        // 🔹 Tokenize and execute
+        // Tokenize command
         if ((arglist = tokenize(cmdline)) != NULL) {
+            // Check built-in commands first
             if (!handle_builtin(arglist)) {
+                // Execute external command
                 execute(arglist);
             }
 
-            // 🔹 Free tokenized memory
-            for (int i = 0; arglist[i] != NULL; i++) {
+            // Free tokenized memory
+            for (int i = 0; arglist[i] != NULL; i++)
                 free(arglist[i]);
-            }
             free(arglist);
         }
+
         free(cmdline);
     }
 

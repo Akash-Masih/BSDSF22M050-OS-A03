@@ -8,22 +8,17 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <errno.h>
+#include <readline/readline.h>
+#include <readline/history.h>
 
-#define MAX_LEN 512
 #define MAXARGS 10
 #define ARGLEN 30
 #define PROMPT "FCIT> "
-#define HISTORY_SIZE 20   // Store up to 20 commands in history
+#define HISTORY_SIZE 20   // For legacy purposes (optional, Readline handles its own history)
 
 // Function prototypes
-char* read_cmd(char* prompt, FILE* fp);
 char** tokenize(char* cmdline);
 int execute(char** arglist);
 int handle_builtin(char** arglist);
-
-// History management
-void add_to_history(const char* cmd);
-void show_history();
-char* get_history_command(int n);
 
 #endif // SHELL_H
